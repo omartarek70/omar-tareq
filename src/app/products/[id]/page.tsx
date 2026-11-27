@@ -42,9 +42,9 @@ export default function ProductDetailPage() {
   if(loading) return (
     <div style={{maxWidth:1100,margin:"0 auto",padding:"52px 52px"}}>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:48}}>
-        <div style={{height:440,borderRadius:24,background:"linear-gradient(90deg,#e6f4ec 25%,#f0faf4 50%,#e6f4ec 75%)",backgroundSize:"200% 100%",animation:"shimmer 1.5s infinite"}}/>
+        <div style={{height:440,borderRadius:24,background:"linear-gradient(90deg,#f3e9eb 25%,#faf5f6 50%,#f3e9eb 75%)",backgroundSize:"200% 100%",animation:"shimmer 1.5s infinite"}}/>
         <div style={{display:"flex",flexDirection:"column",gap:16}}>
-          {[120,60,180,48,58].map((h,i)=><div key={i} style={{height:h,borderRadius:12,background:"linear-gradient(90deg,#e6f4ec 25%,#f0faf4 50%,#e6f4ec 75%)",backgroundSize:"200% 100%",animation:"shimmer 1.5s infinite"}}/>)}
+          {[120,60,180,48,58].map((h,i)=><div key={i} style={{height:h,borderRadius:12,background:"linear-gradient(90deg,#f3e9eb 25%,#faf5f6 50%,#f3e9eb 75%)",backgroundSize:"200% 100%",animation:"shimmer 1.5s infinite"}}/>)}
         </div>
       </div>
     </div>

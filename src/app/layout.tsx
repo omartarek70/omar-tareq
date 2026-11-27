@@ -4,17 +4,19 @@ import { AuthProvider } from "@/context/AuthContext";
 import { CartProvider } from "@/context/CartContext";
 import Navbar from "@/components/Navbar";
 import CursorEffect from "@/components/CursorEffect";
+import { SettingsProvider } from "@/context/SettingsContext";
 import ToastProvider from "@/components/ToastProvider";
 
 export const metadata: Metadata = {
-  title: "FreshCart — Fresh Groceries Delivered",
-  description: "Farm-fresh produce and everyday essentials delivered to your door.",
+  title: "FreshCart — Premium Shopping, Delivered",
+  description: "Electronics, fashion and home essentials from trusted brands, delivered fast.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body suppressHydrationWarning className="min-h-screen bg-bg-100 text-slate-900 antialiased">
+        <SettingsProvider>
         <AuthProvider>
           <CartProvider>
             <ToastProvider>
@@ -24,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </ToastProvider>
           </CartProvider>
         </AuthProvider>
+        </SettingsProvider>
       </body>
     </html>
   );

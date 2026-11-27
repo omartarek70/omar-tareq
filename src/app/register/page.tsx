@@ -1,6 +1,7 @@
 "use client";
 import { useState, FormEvent } from "react";
 import Link from "next/link";
+import { Eye, EyeOff } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/components/ToastProvider";
 import { RegisterData } from "@/types";
@@ -30,14 +31,14 @@ export default function RegisterPage() {
     try {
       const res=await fetch(`${API}/auth/signup`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(form)});
       const data=await res.json();
-      if(data.message==="success"){showToast("Account created! Sign in now 🎉");router.push("/login");}
+      if(data.message==="success"){showToast("Account created! Sign in now");router.push("/login");}
       else showToast(data.errors?.msg||data.message||"Registration failed","error");
     } catch {showToast("Network error","error");}
     finally{setLoading(false);}
   }
 
   const strength=[form.password.length>=6,/[A-Z]/.test(form.password),/[0-9]/.test(form.password),/[^a-zA-Z0-9]/.test(form.password)].filter(Boolean).length;
-  const strengthColors=["","#ef4444","#f59e0b","#4ade80","#16a34a"];
+  const strengthColors=["","#ef4444","#f59e0b","#c9a227","#5a1224"];
 
   return (
     <>
@@ -93,31 +94,31 @@ export default function RegisterPage() {
                 <div className="field-full">
                   <label className="field-lbl">Full Name</label>
                   <input className={`input-base ${errors.name?"error":""}`} type="text" placeholder="Ahmed Mohamed" value={form.name} onChange={e=>setForm(f=>({...f,name:e.target.value}))}/>
-                  {errors.name&&<div className="field-error">⚠ {errors.name}</div>}
+                  {errors.name&&<div className="field-error">{errors.name}</div>}
                 </div>
                 <div className="field-full">
                   <label className="field-lbl">Email</label>
                   <input className={`input-base ${errors.email?"error":""}`} type="email" placeholder="you@example.com" value={form.email} onChange={e=>setForm(f=>({...f,email:e.target.value}))}/>
-                  {errors.email&&<div className="field-error">⚠ {errors.email}</div>}
+                  {errors.email&&<div className="field-error">{errors.email}</div>}
                 </div>
                 <div className="field-full">
                   <label className="field-lbl">Phone Number</label>
                   <input className={`input-base ${errors.phone?"error":""}`} type="tel" placeholder="01012345678" value={form.phone} onChange={e=>setForm(f=>({...f,phone:e.target.value}))}/>
-                  {errors.phone&&<div className="field-error">⚠ {errors.phone}</div>}
+                  {errors.phone&&<div className="field-error">{errors.phone}</div>}
                 </div>
                 <div>
                   <label className="field-lbl">Password</label>
                   <div className="pass-wrap">
                     <input className={`input-base ${errors.password?"error":""}`} type={showPass?"text":"password"} placeholder="Min 6 chars" value={form.password} onChange={e=>setForm(f=>({...f,password:e.target.value}))}/>
-                    <button type="button" className="eye-btn" onClick={()=>setShowPass(s=>!s)}>{showPass?"🙈":"👁"}</button>
+                    <button type="button" className="eye-btn" onClick={()=>setShowPass(s=>!s)}>{showPass?<EyeOff size={16}/>:<Eye size={16}/>}</button>
                   </div>
                   {form.password&&<div className="strength-bar">{[1,2,3,4].map(i=><div key={i} className="s-seg" style={{background:i<=strength?strengthColors[strength]:undefined}}/>)}</div>}
-                  {errors.password&&<div className="field-error">⚠ {errors.password}</div>}
+                  {errors.password&&<div className="field-error">{errors.password}</div>}
                 </div>
                 <div>
                   <label className="field-lbl">Confirm Password</label>
                   <input className={`input-base ${errors.rePassword?"error":""}`} type="password" placeholder="Repeat" value={form.rePassword} onChange={e=>setForm(f=>({...f,rePassword:e.target.value}))}/>
-                  {errors.rePassword&&<div className="field-error">⚠ {errors.rePassword}</div>}
+                  {errors.rePassword&&<div className="field-error">{errors.rePassword}</div>}
                 </div>
               </div>
               <button type="submit" className="btn-primary" disabled={loading} style={{marginTop:20}}>

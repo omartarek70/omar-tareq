@@ -41,7 +41,7 @@ export default function ToastProvider({ children }: { children: ReactNode }) {
   const getToastClasses = (type: ToastState["type"]) => {
     switch (type) {
       case "success":
-        return "bg-green-50 border-green-200 text-green-800";
+        return "bg-primary-50 border-primary-200 text-primary-800";
       case "error":
         return "bg-red-50 border-red-200 text-red-800";
       case "warn":

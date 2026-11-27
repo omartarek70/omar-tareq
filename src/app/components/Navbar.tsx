@@ -4,9 +4,11 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
 import { useState } from "react";
-import { ShoppingCart, LogOut, Package, Menu, X } from "lucide-react";
+import { useSettings } from "@/context/SettingsContext";
+import { ShoppingBag, Sun, Moon, Languages, ShoppingCart, LogOut, Package, Menu, X } from "lucide-react";
 
 export default function Navbar() {
+  const { t, lang, theme, toggleLang, toggleTheme } = useSettings();
   const { isAuthenticated, user, logout } = useAuth();
   const { cartCount } = useCart();
   const pathname = usePathname();
@@ -30,10 +32,10 @@ export default function Navbar() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-primary-700 to-primary-800 text-lg font-bold text-white">
-            🛍
+            <ShoppingBag size={20} />
           </div>
           <span className="font-display text-xl font-bold text-primary-900">
-            Fresh<span className="text-primary-700">Cart</span>
+            Fresh<span className="text-primary-500">Cart</span>
           </span>
         </Link>
 
@@ -49,13 +51,19 @@ export default function Navbar() {
                   : "text-slate-600 hover:text-primary-700 hover:bg-primary-50"
               }`}
             >
-              {link.label}
+              {t(link.label)}
             </Link>
           ))}
         </div>
 
         {/* Right Actions */}
         <div className="flex items-center gap-2">
+          <button onClick={toggleLang} className="btn-icon" aria-label="Language" title="Language" style={{gap:4,fontSize:13,fontWeight:700}}>
+            <Languages className="h-5 w-5" />{lang==="en"?"ع":"EN"}
+          </button>
+          <button onClick={toggleTheme} className="btn-icon" aria-label="Theme" title="Theme">
+            {theme==="dark"?<Sun className="h-5 w-5" />:<Moon className="h-5 w-5" />}
+          </button>
           {/* Cart */}
           <Link
             href="/cart"
@@ -94,7 +102,7 @@ export default function Navbar() {
                     onClick={() => setOpen(false)}
                   >
                     <Package className="h-4 w-4" />
-                    My Orders
+                    {t("My Orders")}
                   </Link>
 
                   <button
@@ -105,14 +113,14 @@ export default function Navbar() {
                     className="flex w-full items-center gap-2 border-t border-slate-200 px-4 py-2 text-sm text-red-600 transition-colors duration-200 hover:bg-red-50"
                   >
                     <LogOut className="h-4 w-4" />
-                    Logout
+                    {t("Logout")}
                   </button>
                 </div>
               )}
             </div>
           ) : (
             <Link href="/login" className="btn-primary text-xs sm:text-sm">
-              Sign In
+              {t("Sign In")}
             </Link>
           )}
 
@@ -145,7 +153,7 @@ export default function Navbar() {
                 }`}
                 onClick={() => setMobileMenuOpen(false)}
               >
-                {link.label}
+                {t(link.label)}
               </Link>
             ))}
           </div>

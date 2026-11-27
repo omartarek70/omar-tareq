@@ -3,6 +3,7 @@ import { useState, useEffect, type Key } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { Order } from "@/types";
 import Link from "next/link";
+import { Banknote, CreditCard } from "lucide-react";
 const API = "https://ecommerce.routemisr.com/api/v1";
 
 export default function OrdersPage() {
@@ -72,7 +73,7 @@ export default function OrdersPage() {
         .ord-total{font-family:var(--font-display);font-weight:700;font-size:1.15rem;color:var(--g700);}
         .ord-meta{color:var(--muted);font-size:0.82rem;font-weight:600;display:flex;align-items:center;gap:6px;}
         .skel-ord{background:var(--white);border:1.5px solid var(--border);border-radius:22px;padding:26px;margin-bottom:18px;box-shadow:var(--shadow-sm);}
-        .skel-l{background:linear-gradient(90deg,#e6f4ec 25%,#f0faf4 50%,#e6f4ec 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:8px;}
+        .skel-l{background:linear-gradient(90deg,#f3e9eb 25%,#faf5f6 50%,#f3e9eb 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:8px;}
         @media(max-width:600px){.orders-page{padding:28px 18px 60px;}}
       `}</style>
 
@@ -127,7 +128,7 @@ export default function OrdersPage() {
             <div className="ord-bot">
               <div className="ord-total">{ord.totalOrderPrice} EGP</div>
               <div className="ord-meta">
-                {ord.paymentMethodType==="card"?"💳":"💵"}
+                {ord.paymentMethodType==="card"?<CreditCard size={14}/>:<Banknote size={14}/>}
                 {ord.paymentMethodType==="card"?"Card":"Cash"} · {ord.cartItems?.length??0} items
               </div>
             </div>

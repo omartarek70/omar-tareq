@@ -2,6 +2,8 @@
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/components/ToastProvider";
+import { useSettings } from "@/context/SettingsContext";
+import { Lock, ShoppingBag, Trash2, Truck, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -10,12 +12,14 @@ export default function CartPage() {
   const { isAuthenticated } = useAuth();
   const { showToast } = useToast();
   const router = useRouter();
+  const { t, lang } = useSettings();
+  const cur = lang==="ar"?"ج.م":"EGP";
 
   if(!isAuthenticated) return (
     <div style={{minHeight:"80vh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:20,textAlign:"center",padding:40}}>
-      <span style={{fontSize:"4rem"}}>🔒</span>
-      <h2 style={{fontFamily:"var(--font-display)",fontStyle:"italic"}}>Login to see your cart</h2>
-      <Link href="/login" className="btn-primary" style={{width:"auto",padding:"12px 32px",textDecoration:"none",display:"inline-flex",borderRadius:14}}>Sign In →</Link>
+      <Lock size={52} strokeWidth={1.4} style={{color:"var(--g500)"}}/>
+      <h2 style={{fontFamily:"var(--font-display)",fontStyle:"italic"}}>{t("Login to see your cart")}</h2>
+      <Link href="/login" className="btn-primary" style={{width:"auto",padding:"12px 32px",textDecoration:"none",display:"inline-flex",borderRadius:14}}>{t("Sign In")}</Link>
     </div>
   );
 
@@ -25,7 +29,7 @@ export default function CartPage() {
   return (
     <>
       <style>{`
-        .cart-page{max-width:1100px;margin:0 auto;padding:52px 52px 80px;}
+        .cart-page{max-width:1100px;margin:0 auto;padding:52px 24px 80px;}
         .cart-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px;flex-wrap:wrap;gap:14px;}
         .cart-h1{font-family:var(--font-display);font-size:2.4rem;font-weight:700;font-style:italic;color:var(--text);}
         .cart-badge2{background:var(--g100);border:1.5px solid var(--g200);color:var(--g700);padding:6px 16px;border-radius:20px;font-size:0.85rem;font-weight:700;}
@@ -55,7 +59,7 @@ export default function CartPage() {
         .sum-div{height:1.5px;background:var(--border);margin:16px 0;}
         .sum-total{display:flex;justify-content:space-between;font-family:var(--font-display);font-weight:700;font-size:1.3rem;color:var(--text);}
         .checkout-cta{width:100%;margin-top:20px;background:linear-gradient(135deg,var(--g500),var(--g700));color:#fff;border:none;padding:16px;border-radius:14px;font-family:var(--font-body);font-weight:800;font-size:1rem;cursor:pointer;transition:all 0.3s;box-shadow:0 6px 24px var(--glow);}
-        .checkout-cta:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(22,163,74,0.35);}
+        .checkout-cta:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(90,18,36,0.35);}
         .cont-shop{display:block;text-align:center;margin-top:14px;color:var(--muted);font-size:0.85rem;text-decoration:none;font-weight:600;transition:color 0.2s;}
         .cont-shop:hover{color:var(--g600);}
         .ship-note{background:var(--g50);border:1.5px solid var(--g200);border-radius:12px;padding:12px 16px;text-align:center;font-size:0.8rem;color:var(--g700);margin-top:16px;font-weight:600;}
@@ -66,18 +70,18 @@ export default function CartPage() {
       <div className="cart-page">
         <div className="cart-hdr">
           <div style={{display:"flex",alignItems:"center",gap:14}}>
-            <h1 className="cart-h1">Your Cart</h1>
-            {cartCount>0&&<span className="cart-badge2">{cartCount} items</span>}
+            <h1 className="cart-h1">{t("Your Cart")}</h1>
+            {cartCount>0&&<span className="cart-badge2">{cartCount} {t("items")}</span>}
           </div>
-          {items.length>0&&<button className="clear-btn" onClick={async()=>{await clearCart();showToast("Cart cleared","warn");}}>🗑 Clear All</button>}
+          {items.length>0&&<button className="clear-btn" onClick={async()=>{await clearCart();showToast("Cart cleared","warn");}}><Trash2 size={14} style={{verticalAlign:"-2px"}}/> {t("Clear All")}</button>}
         </div>
 
         {items.length===0 ? (
           <div className="cart-empty">
-            <span style={{fontSize:"5rem",display:"block",marginBottom:20}}>🛒</span>
-            <h2 style={{fontFamily:"var(--font-display)",fontStyle:"italic",marginBottom:10}}>Your cart is empty</h2>
-            <p style={{color:"var(--muted)",marginBottom:28}}>Add some fresh products to get started!</p>
-            <Link href="/" className="btn-primary" style={{width:"auto",padding:"13px 32px",textDecoration:"none",display:"inline-flex",borderRadius:14}}>Browse Products →</Link>
+            <ShoppingBag size={64} strokeWidth={1.3} style={{margin:"0 auto 20px",display:"block",color:"var(--g500)"}}/>
+            <h2 style={{fontFamily:"var(--font-display)",fontStyle:"italic",marginBottom:10}}>{t("Your cart is empty")}</h2>
+            <p style={{color:"var(--muted)",marginBottom:28}}>{t("Add some products to get started!")}</p>
+            <Link href="/" className="btn-primary" style={{width:"auto",padding:"13px 32px",textDecoration:"none",display:"inline-flex",borderRadius:14}}>{t("Browse Products")}</Link>
           </div>
         ) : (
           <div className="cart-layout">
@@ -88,30 +92,30 @@ export default function CartPage() {
                   <div className="item-info">
                     <div className="item-cat">{item.product.category?.name}</div>
                     <div className="item-name">{item.product.title}</div>
-                    <div className="item-unit">{item.price} EGP each</div>
+                    <div className="item-unit">{item.price} {cur} {t("each")}</div>
                   </div>
                   <div className="qty-row">
                     <button className="qty-btn" onClick={()=>updateCount(item.product._id,item.count-1)} disabled={item.count<=1}>−</button>
                     <span className="qty-n">{item.count}</span>
                     <button className="qty-btn" onClick={()=>updateCount(item.product._id,item.count+1)}>+</button>
                   </div>
-                  <div className="item-sub">{item.price*item.count} EGP</div>
-                  <button className="rm-btn" onClick={async()=>{await removeFromCart(item.product._id);showToast("Removed","info");}}>✕</button>
+                  <div className="item-sub">{item.price*item.count} {cur}</div>
+                  <button className="rm-btn" onClick={async()=>{await removeFromCart(item.product._id);showToast("Removed","info");}}><X size={16}/></button>
                 </div>
               ))}
             </div>
 
             <div className="summary-box">
-              <div className="sum-title">Order Summary</div>
-              <div className="sum-row"><span>Subtotal ({cartCount} items)</span><strong>{cart?.totalCartPrice} EGP</strong></div>
-              {cart?.totalPriceAfterDiscount&&<div className="sum-row"><span>Discount</span><strong style={{color:"var(--g600)"}}>-{(cart.totalCartPrice-cart.totalPriceAfterDiscount)} EGP</strong></div>}
-              <div className="sum-row"><span>Shipping</span><strong style={{color:"var(--g600)"}}>Free</strong></div>
-              <div className="sum-row"><span>Tax (14%)</span><strong>{Math.round(total*0.14)} EGP</strong></div>
+              <div className="sum-title">{t("Order Summary")}</div>
+              <div className="sum-row"><span>{t("Subtotal")} ({cartCount})</span><strong>{cart?.totalCartPrice} {cur}</strong></div>
+              {cart?.totalPriceAfterDiscount&&<div className="sum-row"><span>{t("Discount")}</span><strong style={{color:"var(--g600)"}}>-{(cart.totalCartPrice-cart.totalPriceAfterDiscount)} {cur}</strong></div>}
+              <div className="sum-row"><span>{t("Shipping")}</span><strong style={{color:"var(--g600)"}}>{t("Free")}</strong></div>
+              <div className="sum-row"><span>{t("Tax (14%)")}</span><strong>{Math.round(total*0.14)} {cur}</strong></div>
               <div className="sum-div"/>
-              <div className="sum-total"><span>Total</span><span style={{color:"var(--g700)"}}>{Math.round(total*1.14)} EGP</span></div>
-              <button className="checkout-cta" onClick={()=>router.push("/checkout")}>Proceed to Checkout →</button>
-              <Link href="/" className="cont-shop">← Continue Shopping</Link>
-              <div className="ship-note">🚚 Free delivery on all orders!</div>
+              <div className="sum-total"><span>{t("Total")}</span><span style={{color:"var(--g700)"}}>{Math.round(total*1.14)} {cur}</span></div>
+              <button className="checkout-cta" onClick={()=>router.push("/checkout")}>{t("Proceed to Checkout")}</button>
+              <Link href="/" className="cont-shop">{t("Continue Shopping")}</Link>
+              <div className="ship-note"><Truck size={14} style={{verticalAlign:"-2px"}}/> {t("Free delivery on all orders!")}</div>
             </div>
           </div>
         )}

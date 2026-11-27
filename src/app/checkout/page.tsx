@@ -6,6 +6,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/components/ToastProvider";
 import { ShippingAddress } from "@/types";
 import Link from "next/link";
+import { Banknote, CreditCard, Lock } from "lucide-react";
 
 const API = "https://ecommerce.routemisr.com/api/v1";
 
@@ -21,7 +22,7 @@ export default function CheckoutPage() {
 
   if(!isAuthenticated) return (
     <div style={{minHeight:"80vh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:20,textAlign:"center",padding:40}}>
-      <span style={{fontSize:"4rem"}}>🔒</span>
+      <Lock size={52} strokeWidth={1.4}/>
       <h2 style={{fontFamily:"var(--font-display)",fontStyle:"italic"}}>Login to checkout</h2>
       <Link href="/login" className="btn-primary" style={{width:"auto",padding:"12px 32px",textDecoration:"none",display:"inline-flex",borderRadius:14}}>Sign In →</Link>
     </div>
@@ -46,7 +47,7 @@ export default function CheckoutPage() {
       if(data.status==="success"){
         await clearCart();
         if(payMethod==="card"&&data.session?.url) window.location.href=data.session.url;
-        else{showToast("Order placed! 🎉");router.push("/orders");}
+        else{showToast("Order placed!");router.push("/orders");}
       } else showToast(data.message||"Checkout failed","error");
     } catch{showToast("Network error","error");}
     finally{setLoading(false);}
@@ -99,17 +100,17 @@ export default function CheckoutPage() {
                   <div className="co-full">
                     <label className="field-lbl">Street / Details</label>
                     <input className={`input-base ${errors.details?"error":""}`} placeholder="123 El-Tahrir St, Apt 4B, Cairo" value={address.details} onChange={e=>setAddress(a=>({...a,details:e.target.value}))}/>
-                    {errors.details&&<div className="field-error">⚠ {errors.details}</div>}
+                    {errors.details&&<div className="field-error">{errors.details}</div>}
                   </div>
                   <div>
                     <label className="field-lbl">City</label>
                     <input className={`input-base ${errors.city?"error":""}`} placeholder="Cairo" value={address.city} onChange={e=>setAddress(a=>({...a,city:e.target.value}))}/>
-                    {errors.city&&<div className="field-error">⚠ {errors.city}</div>}
+                    {errors.city&&<div className="field-error">{errors.city}</div>}
                   </div>
                   <div>
                     <label className="field-lbl">Phone</label>
                     <input className={`input-base ${errors.phone?"error":""}`} placeholder="01012345678" value={address.phone} onChange={e=>setAddress(a=>({...a,phone:e.target.value}))}/>
-                    {errors.phone&&<div className="field-error">⚠ {errors.phone}</div>}
+                    {errors.phone&&<div className="field-error">{errors.phone}</div>}
                   </div>
                 </div>
               </div>
@@ -117,7 +118,7 @@ export default function CheckoutPage() {
               <div className="co-card">
                 <div className="co-sec-head"><span className="co-num">2</span>Payment Method</div>
                 <div className="pay-grid">
-                  {[{v:"cash",emoji:"💵",label:"Cash on Delivery",desc:"Pay when you receive"},{v:"card",emoji:"💳",label:"Credit / Debit Card",desc:"Secure online payment"}].map(p=>(
+                  {[{v:"cash",emoji:<Banknote size={26}/>,label:"Cash on Delivery",desc:"Pay when you receive"},{v:"card",emoji:<CreditCard size={26}/>,label:"Credit / Debit Card",desc:"Secure online payment"}].map(p=>(
                     <div key={p.v} className={`pay-opt ${payMethod===p.v?"sel":""}`} onClick={()=>setPayMethod(p.v as "cash"|"card")}>
                       <div className="pay-emoji">{p.emoji}</div>
                       <div className="pay-lbl">{p.label}</div>
