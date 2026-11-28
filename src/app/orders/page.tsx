@@ -136,7 +136,7 @@ export default function OrdersPage() {
           <div className="order-card" key={ord._id} style={{animationDelay:`${i*80}ms`}}>
             <div className="ord-top">
               <div>
-                <div className="ord-id">{t("Order")} #{ord._id.slice(-8).toUpperCase()}</div>
+                <div className="ord-id">{t("Order")} <span dir="ltr">#{ord._id.slice(-8).toUpperCase()}</span></div>
                 <div className="ord-date">{fmtDate(ord.createdAt)}</div>
               </div>
               <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
