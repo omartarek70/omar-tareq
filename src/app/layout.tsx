@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { CartProvider } from "@/context/CartContext";
+import { WishlistProvider } from "@/context/WishlistContext";
+import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import CursorEffect from "@/components/CursorEffect";
 import { SettingsProvider } from "@/context/SettingsContext";
@@ -19,11 +21,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SettingsProvider>
         <AuthProvider>
           <CartProvider>
-            <ToastProvider>
-              <CursorEffect />
-              <Navbar />
-              <main>{children}</main>
-            </ToastProvider>
+            <WishlistProvider>
+              <ToastProvider>
+                <CursorEffect />
+                <Navbar />
+                <main>{children}</main>
+                <Footer />
+              </ToastProvider>
+            </WishlistProvider>
           </CartProvider>
         </AuthProvider>
         </SettingsProvider>

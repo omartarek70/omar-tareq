@@ -73,7 +73,7 @@ export default function CartPage() {
             <h1 className="cart-h1">{t("Your Cart")}</h1>
             {cartCount>0&&<span className="cart-badge2">{cartCount} {t("items")}</span>}
           </div>
-          {items.length>0&&<button className="clear-btn" onClick={async()=>{await clearCart();showToast("Cart cleared","warn");}}><Trash2 size={14} style={{verticalAlign:"-2px"}}/> {t("Clear All")}</button>}
+          {items.length>0&&<button className="clear-btn" onClick={async()=>{await clearCart();showToast(t("Cart cleared"),"warn");}}><Trash2 size={14} style={{verticalAlign:"-2px"}}/> {t("Clear All")}</button>}
         </div>
 
         {items.length===0 ? (
@@ -100,7 +100,7 @@ export default function CartPage() {
                     <button className="qty-btn" onClick={()=>updateCount(item.product._id,item.count+1)}>+</button>
                   </div>
                   <div className="item-sub">{item.price*item.count} {cur}</div>
-                  <button className="rm-btn" onClick={async()=>{await removeFromCart(item.product._id);showToast("Removed","info");}}><X size={16}/></button>
+                  <button className="rm-btn" onClick={async()=>{await removeFromCart(item.product._id);showToast(t("Removed"),"info");}}><X size={16}/></button>
                 </div>
               ))}
             </div>

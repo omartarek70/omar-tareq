@@ -6,6 +6,7 @@ import { Product, Category } from "@/types";
 import { useCart } from "@/context/CartContext";
 import { useToast } from "@/components/ToastProvider";
 import { useSettings } from "@/context/SettingsContext";
+import { useWishlist } from "@/context/WishlistContext";
 import { ShoppingCart, Heart, Search, Flame, Check } from "lucide-react";
 
 const API = "https://ecommerce.routemisr.com/api/v1";
@@ -62,9 +63,9 @@ function ProductCard({product,delay=0}:{product:Product;delay?:number}) {
   const { addToCart } = useCart();
   const { showToast } = useToast();
   const { t, lang } = useSettings();
+  const { has, toggle } = useWishlist();
   const [adding,setAdding]=useState(false);
   const [added,setAdded]=useState(false);
-  const [liked,setLiked]=useState(false);
   const [ripple,setRipple]=useState<{x:number;y:number}|null>(null);
 
   async function handleAdd(e:MouseEvent<HTMLButtonElement>) {
@@ -84,6 +85,7 @@ function ProductCard({product,delay=0}:{product:Product;delay?:number}) {
   const hasDisc=pad>0&&pad<product.price;
   const disc=hasDisc?Math.round(((product.price-pad)/product.price)*100):null;
   const stars=Math.round(product.ratingsAverage||0);
+  const liked=has(product._id);
 
   return (
     <Reveal delay={delay}>
@@ -95,7 +97,7 @@ function ProductCard({product,delay=0}:{product:Product;delay?:number}) {
             {disc && <span className="pbadge red">-{disc}%</span>}
             {product.ratingsQuantity>100 && <span className="pbadge gold"><Flame size={13}/> {t("Popular")}</span>}
           </div>
-          <button aria-label="Save" className={`heart-btn ${liked?"liked":""}`} onClick={()=>setLiked(l=>!l)}>
+          <button aria-label={t("Wishlist")} className={`heart-btn ${liked?"liked":""}`} onClick={()=>{toggle(product);showToast(liked?t("Removed from wishlist"):t("Added to wishlist"),liked?"info":"success");}}>
             <Heart size={16} fill={liked?"currentColor":"none"}/>
           </button>
           <div className="pcard-hover-bar">

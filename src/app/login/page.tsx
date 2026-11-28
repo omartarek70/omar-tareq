@@ -22,9 +22,9 @@ export default function LoginPage() {
 
   function validate() {
     const e:{email?:string;password?:string}={};
-    if(!email) e.email="Email is required";
-    else if(!/\S+@\S+\.\S+/.test(email)) e.email="Invalid email";
-    if(!password||password.length<6) e.password="At least 6 characters";
+    if(!email) e.email=t("Email is required");
+    else if(!/\S+@\S+\.\S+/.test(email)) e.email=t("Invalid email");
+    if(!password||password.length<6) e.password=t("At least 6 characters");
     setErrors(e); return !Object.keys(e).length;
   }
 
@@ -34,9 +34,9 @@ export default function LoginPage() {
     try {
       const res = await fetch(`${API}/auth/signin`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password})});
       const data = await res.json();
-      if(data.message==="success"){login(data.token,data.user);showToast(`Welcome back, ${data.user.name}! 🌿`);router.push("/");}
-      else showToast(data.message||"Invalid credentials","error");
-    } catch { showToast("Network error","error"); }
+      if(data.message==="success"){login(data.token,data.user);showToast(`${t("Welcome back")}, ${data.user.name}!`);router.push("/");}
+      else showToast(data.message||t("Invalid credentials"),"error");
+    } catch { showToast(t("Network error"),"error"); }
     finally { setLoading(false); }
   }
 
@@ -96,7 +96,7 @@ export default function LoginPage() {
             <form onSubmit={handleSubmit} noValidate>
               <div className="field-wrap">
                 <label className="field-lbl">{t("Email")}</label>
-                <input className={`input-base ${errors.email?"error":""}`} type="email" placeholder="you@example.com" value={email} onChange={e=>setEmail(e.target.value)}/>
+                <input dir="ltr" className={`input-base ${errors.email?"error":""}`} type="email" placeholder="you@example.com" value={email} onChange={e=>setEmail(e.target.value)}/>
                 {errors.email&&<div className="field-error">{errors.email}</div>}
               </div>
               <div className="field-wrap">
@@ -115,10 +115,10 @@ export default function LoginPage() {
               </button>
             </form>
 
-            <div className="auth-divider">{t("demo account")}</div>
+            <div className="auth-divider">{t("Demo account")}</div>
             <div className="demo-box">
-              Email: <b>ahmed.ahmed11@gmail.com</b><br/>
-              Pass: <b>Ahmed@1234</b>
+              {t("Email")}: <b dir="ltr">demo@freshcart.store</b><br/>
+              {t("Password")}: <b dir="ltr">Demo@12345</b>
             </div>
 
             <div className="auth-switch">{t("Don't have an account?")} <Link href="/register">{t("Create one")}</Link></div>
