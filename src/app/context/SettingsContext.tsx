@@ -79,13 +79,18 @@ export function SettingsProvider({children}:{children:ReactNode}) {
     const l=localStorage.getItem("lang") as Lang|null, th=localStorage.getItem("theme") as Theme|null;
     if(l==="ar"||l==="en") setLang(l);
     if(th==="dark"||th==="light") setTheme(th);
+    else setTheme(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+    const mq=window.matchMedia("(prefers-color-scheme: dark)");
+    const on=(e:MediaQueryListEvent)=>{ const s=localStorage.getItem("theme"); if(s!=="dark"&&s!=="light") setTheme(e.matches?"dark":"light"); };
+    mq.addEventListener("change",on);
+    return ()=>mq.removeEventListener("change",on);
   },[]);
   useEffect(()=>{
     const h=document.documentElement;
     h.lang=lang; h.dir=lang==="ar"?"rtl":"ltr"; h.dataset.theme=theme;
-    localStorage.setItem("lang",lang); localStorage.setItem("theme",theme);
+    localStorage.setItem("lang",lang);
   },[lang,theme]);
   const t=(s:string)=>lang==="ar"?(ar[s]??s):s;
-  return <Ctx.Provider value={{lang,theme,t,toggleLang:()=>setLang(l=>l==="en"?"ar":"en"),toggleTheme:()=>setTheme(x=>x==="light"?"dark":"light")}}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{lang,theme,t,toggleLang:()=>setLang(l=>l==="en"?"ar":"en"),toggleTheme:()=>setTheme(x=>{const n=x==="light"?"dark":"light"; try{localStorage.setItem("theme",n);}catch{} return n;})}}>{children}</Ctx.Provider>;
 }
 export const useSettings=()=>useContext(Ctx);

@@ -17,6 +17,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: "(function(){try{var d=document.documentElement,t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t);var l=localStorage.getItem('lang');if(l==='ar'){d.lang='ar';d.dir='rtl'}}catch(e){}})();" }} /></head>
       <body suppressHydrationWarning className="min-h-screen bg-bg-100 text-slate-900 antialiased">
         <SettingsProvider>
         <AuthProvider>
