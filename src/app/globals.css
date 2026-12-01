@@ -1238,3 +1238,7 @@ html, body { overflow-x:hidden; max-width:100%; }
 .hero-3d canvas { width:100%; height:100%; display:block; }
 .hero-content, .hero-stats { position: relative; z-index: 2; }
 @media (max-width: 860px) { .hero-3d { width:100%; opacity:.28; } }
+
+/* hide visible scrollbar (scrolling still works) */
+html { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display: none; width: 0; height: 0; }
