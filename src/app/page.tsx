@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Truck, ShieldCheck, RotateCcw, Headphones, ArrowRight } from "lucide-react";
 import { useSettings } from "@/context/SettingsContext";
 import Catalog from "@/components/Catalog";
+import HeroScene from "@/components/HeroScene";
 
 const features = [
   { Icon: Truck, title: "Fast delivery", desc: "Same-day in your city" },
@@ -19,6 +20,7 @@ export default function HomePage() {
         <div className="hero-noise" />
         <div className="hero-blob1" />
         <div className="hero-blob2" />
+        <HeroScene />
         <div className="hero-content">
           <div className="hero-eyebrow"><span className="hero-eyebrow-dot" />{t("New arrivals every week")}</div>
           <h1 className="hero-h1">
